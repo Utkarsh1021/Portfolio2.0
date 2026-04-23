@@ -1,0 +1,384 @@
+/* ============================================
+   COMPONENTS — Buttons, Cards, Panels, Modals
+   ============================================ */
+
+/* --- Neon Button --- */
+.btn-neon {
+  font-family: var(--font-display);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--neon-blue);
+  background: transparent;
+  border: 1px solid var(--neon-blue);
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,0.15), transparent);
+  transition: left 0.5s var(--ease-smooth);
+}
+
+.btn-neon:hover {
+  background: rgba(0,212,255,0.1);
+  box-shadow: var(--glow-blue);
+  color: var(--neon-blue-bright);
+  border-color: var(--neon-blue-bright);
+}
+
+.btn-neon:hover::before {
+  left: 100%;
+}
+
+.btn-neon:active {
+  transform: scale(0.97);
+}
+
+.btn-neon--filled {
+  background: rgba(0,212,255,0.12);
+  box-shadow: 0 0 15px rgba(0,212,255,0.15);
+}
+
+.btn-neon--small {
+  padding: 0.4rem 1.2rem;
+  font-size: 0.7rem;
+}
+
+/* --- HUD Panel (Dashboard Card) --- */
+.hud-panel {
+  background: var(--bg-panel);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Animated corner brackets */
+.hud-panel::before,
+.hud-panel::after {
+  content: '';
+  position: absolute;
+  width: 20px; height: 20px;
+  border-color: var(--neon-blue-dim);
+  border-style: solid;
+  transition: all var(--transition-normal);
+}
+
+.hud-panel::before {
+  top: 8px; left: 8px;
+  border-width: 2px 0 0 2px;
+}
+
+.hud-panel::after {
+  bottom: 8px; right: 8px;
+  border-width: 0 2px 2px 0;
+}
+
+.hud-panel:hover {
+  border-color: var(--border-glow);
+  background: var(--bg-panel-hover);
+  box-shadow: var(--glow-blue), inset 0 0 60px rgba(0,212,255,0.03);
+  transform: translateY(-4px);
+}
+
+.hud-panel:hover::before,
+.hud-panel:hover::after {
+  border-color: var(--neon-blue);
+  width: 30px; height: 30px;
+}
+
+.hud-panel-icon {
+  font-size: 2rem;
+  width: 50px; height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: rgba(0,212,255,0.05);
+  color: var(--neon-blue);
+  flex-shrink: 0;
+}
+
+.hud-panel-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  color: var(--text-primary);
+  letter-spacing: 0.1em;
+}
+
+.hud-panel-desc {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.hud-panel-action {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--neon-blue-dim);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: auto;
+}
+
+/* Locked panel state */
+.hud-panel--locked {
+  opacity: 0.5 !important;
+  pointer-events: none !important;
+}
+
+/* --- Project Card --- */
+.project-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.project-card:hover {
+  border-color: var(--border-glow);
+  box-shadow: var(--glow-blue);
+  transform: translateY(-6px);
+}
+
+.project-card-preview {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg-darker);
+}
+
+.project-card-preview img,
+.project-card-preview video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.project-card:hover .project-card-preview img,
+.project-card:hover .project-card-preview video {
+  transform: scale(1.05);
+}
+
+.project-card-body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.project-card-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.project-card-desc {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* --- Tech Badge --- */
+.tech-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.tech-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  color: var(--neon-cyan);
+  background: rgba(0,255,245,0.05);
+  transition: all var(--transition-fast);
+}
+
+.tech-badge:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0,255,245,0.2);
+  background: rgba(0,255,245,0.1);
+}
+
+/* --- Modal --- */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: var(--bg-modal);
+  backdrop-filter: var(--glass-blur);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all var(--transition-normal);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+}
+
+.modal-content {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  width: 90%;
+  max-width: 900px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: var(--space-2xl);
+  position: relative;
+  box-shadow: var(--glow-blue-strong);
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  width: 36px; height: 36px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+  box-shadow: var(--glow-blue);
+}
+
+/* --- Terminal / Command Input --- */
+.terminal {
+  background: rgba(5,5,20,0.9);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+}
+
+.terminal-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-secondary);
+  padding: var(--space-xs) 0;
+}
+
+.terminal-prompt {
+  color: var(--neon-green);
+  font-weight: 700;
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  caret-color: var(--neon-blue);
+}
+
+.terminal-output {
+  color: var(--neon-blue);
+  padding: var(--space-xs) 0 var(--space-xs) var(--space-lg);
+}
+
+/* --- Back Button --- */
+.btn-back {
+  position: absolute;
+  top: var(--space-lg);
+  left: var(--space-lg);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 1rem;
+  transition: all var(--transition-fast);
+}
+
+.btn-back:hover {
+  color: var(--neon-blue);
+  border-color: var(--neon-blue);
+  box-shadow: var(--glow-blue);
+}
+
+/* --- Sound Toggle --- */
+.sound-toggle {
+  position: fixed;
+  bottom: var(--space-lg);
+  right: var(--space-lg);
+  z-index: var(--z-overlay);
+  width: 40px; height: 40px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--bg-panel);
+  backdrop-filter: var(--glass-blur);
+  color: var(--text-dim);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.sound-toggle:hover {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+}
+
+.sound-toggle.active {
+  color: var(--neon-blue);
+  border-color: var(--neon-blue);
+  box-shadow: var(--glow-blue);
+}

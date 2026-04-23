@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Utkarsh Raj — AI & Full Stack Developer | Portfolio</title>
+  <meta name="description" content="Portfolio of Utkarsh Raj — AI & Full Stack Developer. Explore projects in AI, machine learning, and modern web development.">
+  <meta name="theme-color" content="#0a0a1a">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js" defer></script>
+</head>
+<body>
+  <!-- ========================================
+       Custom Cursor (hidden on mobile)
+       ======================================== -->
+  <div id="custom-cursor"></div>
+  <div id="cursor-dot"></div>
+  <canvas id="cursor-trail-canvas"></canvas>
+
+  <!-- ========================================
+       Three.js Background Canvas
+       ======================================== -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- ========================================
+       Sound Toggle
+       ======================================== -->
+  <button class="sound-toggle" id="sound-toggle" aria-label="Toggle sound">
+    🔇
+  </button>
+
+  <!-- ========================================
+       Main App Container
+       ======================================== -->
+  <div id="app" class="scanlines">
+
+    <!-- ====== BOOT SCREEN ====== -->
+    <section id="boot-screen" class="section active" aria-label="Boot sequence">
+      <div class="boot-container" style="text-align:left; max-width:600px; width:90%;">
+        <div id="boot-line-1" class="boot-text">
+          <span class="terminal-prompt">&gt;</span> Initializing System...
+        </div>
+        <div id="boot-line-2" class="boot-text">
+          <span class="terminal-prompt">&gt;</span> Loading AI Core...
+        </div>
+        <div id="boot-line-3" class="boot-text">
+          <span class="terminal-prompt">&gt;</span> Establishing Neural Link...
+        </div>
+        <div id="boot-line-4" class="boot-text success">
+          <span class="terminal-prompt">&gt;</span> Access Granted.
+        </div>
+        <div class="loading-bar-container">
+          <div class="loading-bar" id="boot-loading-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== HERO SECTION ====== -->
+    <section id="hero-section" class="section" aria-label="Welcome">
+      <div class="hero-wrapper">
+        <!-- Background image (replace with video for production) -->
+        <canvas id="hero-bg-canvas" class="hero-bg"></canvas>
+        <!-- AI Mask reveal canvas -->
+        <canvas id="hero-mask-canvas" class="hero-mask-canvas"></canvas>
+        <!-- Dark overlay gradient -->
+        <div class="hero-overlay"></div>
+        <!-- Hero Content -->
+        <div class="hero-content">
+          <!-- AI Core Animation -->
+          <div class="ai-core" id="ai-core">
+            <div class="ai-core-center"></div>
+            <div class="ai-core-ring"></div>
+            <div class="ai-core-ring"></div>
+            <div class="ai-core-ring"></div>
+          </div>
+          <h1 style="font-size:var(--fs-hero); letter-spacing:0.08em;">
+            Hello, I'm <span class="text-neon" id="hero-name">Utkarsh Raj</span>
+          </h1>
+          <p class="text-mono" style="font-size:var(--fs-h3); color:var(--text-secondary);">
+            AI &amp; Full Stack Developer
+          </p>
+          <button class="btn-neon btn-neon--filled" id="btn-access-system">
+            <span>◈</span> Access System
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DASHBOARD SECTION ====== -->
+    <section id="dashboard-section" class="section" aria-label="Dashboard">
+      <div class="dashboard-wrapper">
+        <!-- Header -->
+        <header class="dashboard-header">
+          <div>
+            <h2 style="font-size:var(--fs-h3); letter-spacing:0.12em;" class="text-neon">
+              ◈ SYSTEM DASHBOARD
+            </h2>
+          </div>
+          <div class="text-mono" style="color:var(--text-dim); font-size:var(--fs-small);">
+            <span id="dash-time"></span>
+          </div>
+        </header>
+
+        <!-- Panel Grid -->
+        <div class="dashboard-grid" id="dashboard-grid">
+          <!-- About Panel -->
+          <div class="hud-panel" data-panel="about" id="panel-about" role="button" tabindex="0">
+            <div class="hud-panel-icon">👤</div>
+            <h3 class="hud-panel-title">About</h3>
+            <p class="hud-panel-desc">Learn about who I am, my journey, and what drives me to build.</p>
+            <div class="hud-panel-action"><span>▸</span> Access Module</div>
+          </div>
+          <!-- Projects Panel -->
+          <div class="hud-panel" data-panel="projects" id="panel-projects" role="button" tabindex="0">
+            <div class="hud-panel-icon">💻</div>
+            <h3 class="hud-panel-title">Projects</h3>
+            <p class="hud-panel-desc">Explore my work in AI, web development, and creative engineering.</p>
+            <div class="hud-panel-action"><span>▸</span> Access Module</div>
+          </div>
+          <!-- Skills Panel -->
+          <div class="hud-panel" data-panel="skills" id="panel-skills" role="button" tabindex="0">
+            <div class="hud-panel-icon">⚡</div>
+            <h3 class="hud-panel-title">Skills</h3>
+            <p class="hud-panel-desc">Technical capabilities and proficiency across languages, frameworks & AI.</p>
+            <div class="hud-panel-action"><span>▸</span> Access Module</div>
+          </div>
+          <!-- Achievements Panel -->
+          <div class="hud-panel" data-panel="achievements" id="panel-achievements" role="button" tabindex="0">
+            <div class="hud-panel-icon">🏆</div>
+            <h3 class="hud-panel-title">Achievements</h3>
+            <p class="hud-panel-desc">Awards, certifications, publications, and notable milestones.</p>
+            <div class="hud-panel-action"><span>▸</span> Access Module</div>
+          </div>
+          <!-- Contact Panel -->
+          <div class="hud-panel" data-panel="contact" id="panel-contact" role="button" tabindex="0">
+            <div class="hud-panel-icon">📡</div>
+            <h3 class="hud-panel-title">Contact</h3>
+            <p class="hud-panel-desc">Get in touch — send a message or download my resume.</p>
+            <div class="hud-panel-action"><span>▸</span> Access Module</div>
+          </div>
+          <!-- System Info Panel -->
+          <div class="hud-panel hud-panel--locked" data-panel="system" id="panel-system">
+            <div class="hud-panel-icon">🔒</div>
+            <h3 class="hud-panel-title">System</h3>
+            <p class="hud-panel-desc">Classified information. Access restricted.</p>
+            <div class="hud-panel-action"><span>▸</span> Locked</div>
+          </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <div><span class="status-dot"></span> System Online</div>
+          <div>Neural Link: Active</div>
+          <div id="status-coords">x:0 y:0</div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /app -->
+
+  <!-- ========================================
+       Expanded Panel Overlay (dynamically filled)
+       ======================================== -->
+  <div class="panel-expanded-view" id="panel-expanded-view">
+    <div class="expanded-content glass" id="expanded-content">
+      <button class="btn-back" id="btn-back-panel">
+        <span>◂</span> Back to Dashboard
+      </button>
+      <div id="expanded-inner" style="margin-top:3rem;"></div>
+    </div>
+  </div>
+
+  <!-- ========================================
+       Project Modal
+       ======================================== -->
+  <div class="modal-overlay" id="project-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close-project">✕</button>
+      <div id="project-modal-inner"></div>
+    </div>
+  </div>
+
+  <!-- ========================================
+       Scripts
+       ======================================== -->
+  <script src="js/audio.js"></script>
+  <script src="js/cursor-effects.js"></script>
+  <script src="js/three-bg.js"></script>
+  <script src="js/boot-sequence.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/skills.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

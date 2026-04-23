@@ -1,0 +1,196 @@
+/* ============================================
+   ANIMATIONS — Keyframes & Glow Effects
+   ============================================ */
+
+/* --- Pulse Glow --- */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.2), 0 0 40px rgba(0,212,255,0.1); }
+  50% { box-shadow: 0 0 30px rgba(0,212,255,0.4), 0 0 60px rgba(0,212,255,0.2), 0 0 90px rgba(0,212,255,0.1); }
+}
+
+@keyframes pulse-text {
+  0%, 100% { text-shadow: 0 0 10px rgba(0,212,255,0.5), 0 0 20px rgba(0,212,255,0.3); }
+  50% { text-shadow: 0 0 20px rgba(0,212,255,0.8), 0 0 40px rgba(0,212,255,0.4), 0 0 60px rgba(0,212,255,0.2); }
+}
+
+/* --- Typing Cursor Blink --- */
+@keyframes blink-cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  background: var(--neon-blue);
+  margin-left: 2px;
+  animation: blink-cursor 0.8s infinite;
+  box-shadow: 0 0 8px var(--neon-blue);
+  vertical-align: text-bottom;
+}
+
+/* --- Scan Line --- */
+@keyframes scan-line {
+  0% { top: -5%; }
+  100% { top: 105%; }
+}
+
+.scan-line-effect::before {
+  content: '';
+  position: absolute;
+  left: 0; width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+  opacity: 0.4;
+  animation: scan-line 4s linear infinite;
+  z-index: 10;
+}
+
+/* --- Float / Hover --- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* --- Core Ring Rotation --- */
+@keyframes rotate-ring {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes rotate-ring-reverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* --- Flicker Effect --- */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.3; }
+  94% { opacity: 1; }
+  96% { opacity: 0.7; }
+  97% { opacity: 1; }
+}
+
+/* --- Energy Ring Pulse --- */
+@keyframes energy-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.6; }
+}
+
+/* --- Fade In Variants --- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Data Stream --- */
+@keyframes data-stream {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+
+/* --- Glow Border Animation --- */
+@keyframes border-glow-travel {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- AI Core Animation --- */
+.ai-core {
+  position: relative;
+  width: 120px; height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-core-center {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle, var(--neon-blue), var(--neon-purple));
+  box-shadow: 0 0 30px var(--neon-blue), 0 0 60px rgba(0,212,255,0.3);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.ai-core-ring {
+  position: absolute;
+  border-radius: var(--radius-full);
+  border: 1px solid;
+}
+
+.ai-core-ring:nth-child(2) {
+  width: 70px; height: 70px;
+  border-color: rgba(0,212,255,0.3);
+  animation: rotate-ring 6s linear infinite;
+}
+
+.ai-core-ring:nth-child(3) {
+  width: 95px; height: 95px;
+  border-color: rgba(123,47,255,0.2);
+  animation: rotate-ring-reverse 8s linear infinite;
+  border-style: dashed;
+}
+
+.ai-core-ring:nth-child(4) {
+  width: 120px; height: 120px;
+  border-color: rgba(0,212,255,0.1);
+  animation: rotate-ring 12s linear infinite;
+  border-style: dotted;
+}
+
+/* --- Boot Text Styles --- */
+.boot-text {
+  font-family: var(--font-mono);
+  font-size: var(--fs-body);
+  color: var(--neon-blue);
+  text-shadow: var(--glow-text);
+  opacity: 0;
+}
+
+.boot-text.visible {
+  opacity: 1;
+}
+
+.boot-text.success {
+  color: var(--neon-green);
+  text-shadow: 0 0 10px rgba(0,255,136,0.5);
+}
+
+/* --- Loading Bar --- */
+.loading-bar-container {
+  width: 300px;
+  height: 3px;
+  background: rgba(0,212,255,0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: var(--space-md);
+}
+
+.loading-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+  box-shadow: 0 0 10px var(--neon-blue);
+  border-radius: var(--radius-full);
+  transition: width 0.3s var(--ease-smooth);
+}

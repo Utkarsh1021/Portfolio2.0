@@ -1,0 +1,133 @@
+{
+  "name": "Utkarsh Raj",
+  "title": "AI & Full Stack Developer",
+  "tagline": "Building the future with code and intelligence",
+  "bio": "I'm a passionate developer specializing in artificial intelligence and full-stack web development. With a keen eye for design and a love for cutting-edge technology, I create digital experiences that push boundaries and redefine what's possible.",
+  "about": {
+    "description": "I specialize in building intelligent systems and beautiful web applications. From neural networks to responsive interfaces, I bridge the gap between AI innovation and practical engineering. My work spans machine learning, computer vision, natural language processing, and modern web technologies.",
+    "stats": {
+      "projects": "15+",
+      "experience": "3+",
+      "technologies": "25+",
+      "contributions": "200+"
+    }
+  },
+  "projects": [
+    {
+      "id": "neural-vision",
+      "title": "Neural Vision AI",
+      "description": "Real-time object detection and classification system powered by deep learning. Features custom-trained models with 95%+ accuracy on domain-specific datasets.",
+      "longDescription": "A comprehensive computer vision platform that leverages state-of-the-art deep learning architectures for real-time object detection, segmentation, and classification. Built with PyTorch and deployed with ONNX runtime for blazing-fast inference. The system processes live video feeds and provides instant annotations with confidence scores.",
+      "techStack": ["Python", "PyTorch", "OpenCV", "ONNX", "FastAPI", "React"],
+      "liveUrl": "#",
+      "githubUrl": "#",
+      "color": "#00d4ff"
+    },
+    {
+      "id": "quantum-chat",
+      "title": "Quantum Chat Engine",
+      "description": "AI-powered conversational platform with context-aware responses, multi-modal input support, and real-time streaming output.",
+      "longDescription": "An advanced chatbot framework built on transformer architecture with custom fine-tuning capabilities. Features include multi-turn conversation memory, document analysis, code generation, and image understanding. Deployed as a scalable microservice architecture with WebSocket support for real-time streaming responses.",
+      "techStack": ["TypeScript", "Node.js", "Transformers", "Redis", "PostgreSQL", "Docker"],
+      "liveUrl": "#",
+      "githubUrl": "#",
+      "color": "#7b2fff"
+    },
+    {
+      "id": "synthwave-ui",
+      "title": "SynthWave UI Framework",
+      "description": "A futuristic component library with built-in dark mode, glassmorphism, and neon aesthetics. 50+ customizable components.",
+      "longDescription": "A comprehensive UI component library inspired by cyberpunk and synthwave aesthetics. Includes 50+ React components with full TypeScript support, theme customization, accessibility compliance, and Storybook documentation. Features dynamic color systems, animated transitions, and responsive layouts out of the box.",
+      "techStack": ["React", "TypeScript", "CSS Modules", "Storybook", "Vitest"],
+      "liveUrl": "#",
+      "githubUrl": "#",
+      "color": "#ff2daa"
+    },
+    {
+      "id": "data-forge",
+      "title": "DataForge Analytics",
+      "description": "Real-time data pipeline and visualization dashboard for processing millions of events per second with interactive charts.",
+      "longDescription": "A high-performance data analytics platform capable of ingesting and processing millions of events per second. Features real-time dashboards with interactive D3.js visualizations, custom query engine, anomaly detection, and automated alerting. Built on a streaming architecture with Apache Kafka and ClickHouse for sub-second query responses.",
+      "techStack": ["Go", "Apache Kafka", "ClickHouse", "D3.js", "Next.js", "gRPC"],
+      "liveUrl": "#",
+      "githubUrl": "#",
+      "color": "#00ff88"
+    },
+    {
+      "id": "echo-mind",
+      "title": "EchoMind NLP",
+      "description": "Natural language processing toolkit for sentiment analysis, text summarization, and multilingual translation with transformer models.",
+      "longDescription": "A production-ready NLP toolkit that provides state-of-the-art text processing capabilities. Includes pre-trained models for sentiment analysis, named entity recognition, text summarization, and machine translation across 50+ languages. Features a simple Python API and REST endpoints for easy integration into existing workflows.",
+      "techStack": ["Python", "Hugging Face", "spaCy", "Flask", "TensorFlow", "AWS"],
+      "liveUrl": "#",
+      "githubUrl": "#",
+      "color": "#ff8800"
+    },
+    {
+      "id": "arc-deploy",
+      "title": "ArcDeploy Platform",
+      "description": "One-click deployment platform for ML models with automatic scaling, A/B testing, and monitoring dashboards.",
+      "longDescription": "A streamlined MLOps platform that simplifies the deployment lifecycle of machine learning models. Features one-click deployment with automatic containerization, horizontal scaling, A/B testing for model versions, real-time performance monitoring, and rollback capabilities. Supports all major ML frameworks including TensorFlow, PyTorch, and scikit-learn.",
+      "techStack": ["Kubernetes", "Python", "Terraform", "Prometheus", "React", "Go"],
+      "liveUrl": "#",
+      "githubUrl": "#",
+      "color": "#00fff5"
+    }
+  ],
+  "skills": [
+    { "name": "Python", "level": 95, "category": "Languages" },
+    { "name": "JavaScript", "level": 90, "category": "Languages" },
+    { "name": "TypeScript", "level": 85, "category": "Languages" },
+    { "name": "Go", "level": 70, "category": "Languages" },
+    { "name": "React", "level": 90, "category": "Frontend" },
+    { "name": "Next.js", "level": 85, "category": "Frontend" },
+    { "name": "Three.js", "level": 75, "category": "Frontend" },
+    { "name": "CSS/SASS", "level": 88, "category": "Frontend" },
+    { "name": "Node.js", "level": 88, "category": "Backend" },
+    { "name": "FastAPI", "level": 85, "category": "Backend" },
+    { "name": "PostgreSQL", "level": 80, "category": "Backend" },
+    { "name": "Docker", "level": 82, "category": "DevOps" },
+    { "name": "PyTorch", "level": 88, "category": "AI/ML" },
+    { "name": "TensorFlow", "level": 82, "category": "AI/ML" },
+    { "name": "Computer Vision", "level": 85, "category": "AI/ML" },
+    { "name": "NLP", "level": 80, "category": "AI/ML" }
+  ],
+  "achievements": [
+    {
+      "icon": "🏆",
+      "title": "Hackathon Champion",
+      "description": "Won first place at National AI Hackathon with an innovative computer vision solution for accessibility.",
+      "year": "2025"
+    },
+    {
+      "icon": "📜",
+      "title": "Research Publication",
+      "description": "Published paper on novel attention mechanisms for efficient transformer architectures.",
+      "year": "2024"
+    },
+    {
+      "icon": "⭐",
+      "title": "Open Source Contributor",
+      "description": "Top contributor to multiple open-source AI/ML projects with 200+ commits and 500+ GitHub stars.",
+      "year": "2024"
+    },
+    {
+      "icon": "🎓",
+      "title": "AI Certification",
+      "description": "Completed advanced deep learning specialization with distinction from a top-tier platform.",
+      "year": "2023"
+    },
+    {
+      "icon": "🚀",
+      "title": "Product Launch",
+      "description": "Successfully launched an AI SaaS product serving 1000+ users within the first month.",
+      "year": "2025"
+    }
+  ],
+  "contact": {
+    "email": "utkarsh@example.com",
+    "github": "https://github.com/utkarshraj",
+    "linkedin": "https://linkedin.com/in/utkarshraj",
+    "twitter": "https://twitter.com/utkarshraj"
+  }
+}
